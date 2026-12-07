@@ -27,7 +27,7 @@ class StepItWindow(QWidget):
         super().__init__(maya_main_window()) # Constructeur QWidget
         self.setWindowFlags(Qt.Window)
         self.setWindowTitle("Step It")
-        self.setFixedWidth(400)
+        self.setFixedWidth(250)
         self.create_ui()
  
     def create_ui(self):
@@ -37,7 +37,7 @@ class StepItWindow(QWidget):
         range_layout = QHBoxLayout(self)
         range_group.setLayout(range_layout)
 
-        label = QLabel("Hit that button !")
+        label = QLabel("Frame Step")
         layout.addWidget(label)
 
         global step_spin
@@ -52,7 +52,7 @@ class StepItWindow(QWidget):
         start_frame_spin.setValue(1)
         range_layout.addWidget(start_frame_spin)
 
-        layout.addWidget(range_layout)
+        layout.addWidget(range_group)
 
         global end_frame_spin
         end_frame_spin = QSpinBox(self)
