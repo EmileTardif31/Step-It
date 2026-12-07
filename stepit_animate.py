@@ -65,5 +65,6 @@ def apply_new_animation(step, start_frame, end_frame):
             cmds.setKeyframe(key, time=frame, value=value)
 
         cmds.keyTangent(key, edit=True, time=(start_frame, end_frame), outTangentType="step")
+        cmds.keyTangent(key, edit=True, time=(end_frame, end_frame), outTangentType="auto")
 
         
