@@ -27,9 +27,62 @@ class StepItWindow(QWidget):
         super().__init__(maya_main_window()) # Constructeur QWidget
         self.setWindowFlags(Qt.Window)
         self.setWindowTitle("Step It")
-        self.setFixedWidth(250)
+        self.setFixedWidth(275)
+        self.setFixedHeight(250)
         self.create_ui()
+        self.setStyleSheet("""
+
+            QWidget {
+                background-color: #1d1d1d;
+                color: white;
+                font-family: Tahoma;
+                font-size: 12px;
+            }
+
+            QGroupBox {
+                background-color: #303030;
+                border: 1px solid #d36565;
+                border-radius: 6px;
+                margin-top: 12px;
+                padding: 10px;
+                font-weight: bold;
+                font-size: 20px;
+            }
+
+            QGroupBox::title {
+                subcontrol-origin: margin;
+                subcontrol-position: top center;
+                padding: 0 5px;
+            }
+
+            QSpinBox {
+                background-color: #404040;
+                color: white;
+                border: 1px solid #d36565;
+                border-radius: 4px;
+                padding: 5px;
+            }
+
+            QPushButton {
+                background-color: #d36565;
+                color: white;
+                border: 1px solid red;
+                border-radius: 5px;
+                padding: 8px;
+                font-weight: bold;
+            }
+
+            QPushButton:hover {
+                background-color: #b96969;
+            }
+
+            QPushButton:pressed {
+                background-color: #743131;
+            }
+
+        """)
         self.connect_playback_time_changed()
+        self.update_playback_range()
 
     def connect_playback_time_changed(self):
         playback_changed_event = "playbackRangeChanged"
@@ -38,18 +91,21 @@ class StepItWindow(QWidget):
     def create_ui(self):
         layout = QVBoxLayout(self)
 
+        step_group = QGroupBox("Frame Step")
+        step_layout = QHBoxLayout(self)
+        step_group.setLayout(step_layout)
+
         range_group = QGroupBox("Range of application")
         range_layout = QHBoxLayout(self)
         range_group.setLayout(range_layout)
-
-        label = QLabel("Frame Step")
-        layout.addWidget(label)
 
         global step_spin
         step_spin = QSpinBox(self)
         step_spin.setRange(2, 10)
         step_spin.setValue(2)
-        layout.addWidget(step_spin)
+        step_layout.addWidget(step_spin)
+
+        layout.addWidget(step_group)
 
         global start_frame_spin
         start_frame_spin = QSpinBox(self)
@@ -91,8 +147,6 @@ class StepItWindow(QWidget):
         if cmds.scriptJob(exists=self.playback_job):
             cmds.scriptJob(kill=self.playback_job, force=True)
         super().closeEvent(event)
-
-
 
 def main():
     global widget

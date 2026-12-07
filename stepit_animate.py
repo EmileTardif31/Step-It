@@ -6,6 +6,7 @@ def apply_animation(step, step_start, step_finish):
 
     if not selected_objects:
         cmds.warning("No selected object")
+        cmds.confirmDialog(title="Step It", message="No object selected!", button=["OK"], icon="warning")
         return
     
     cmds.undoInfo(openChunk=True, chunkName="StepAnimation")
