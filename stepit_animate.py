@@ -3,26 +3,31 @@ import maya.cmds as cmds
 g_backup = False
 g_og_animation_keys = {}
 g_stepped_animation = {}
+selected_objects = cmds.ls(selection=True, objectsOnly=True) # array
 
 def apply_animation(step, step_start, step_finish):
 
-    get_animation()
+    if not selected_objects:
+        cmds.warning("No selected object")
+        return
 
-    modify_timeline(step, step_start, step_finish)
+    global obj_selected
+    obj_selected = selected_objects[0]
 
-    apply_new_animation(step, step_start, step_finish)
+    cmds.undoInfo(openChunk=True, chunkName="StepAnimation")
+
+    try:
+        get_animation()
+        modify_timeline(step, step_start, step_finish)
+        apply_new_animation(step, step_start, step_finish)
+
+    finally:
+        cmds.undoInfo(closeChunk=True)
 
 def modify_timeline(step, step_start, step_end):
     cmds.currentTime(step_start)
 
 def get_animation():
-
-    selected_objects = cmds.ls(selection=True, objectsOnly=True) # array
-
-    if not selected_objects:
-        cmds.warning("No selected object")
-    else:
-        obj_selected = selected_objects[0]
 
     obj_attrb = cmds.listAttr(obj_selected, keyable=True) # get tous les attributs animés en tableau
 
@@ -52,5 +57,13 @@ def apply_new_animation(step, start_frame, end_frame):
             value = cmds.getAttr(key, time=end_frame)
             g_stepped_animation[key].append((end_frame, value))
 
+    cmds.cutKey(obj_selected, clear=True)
+
+    for key in g_stepped_animation:
+
+        for frame, value in g_stepped_animation[key]:
+            cmds.setKeyframe(key, time=frame, value=value)
+
+        cmds.keyTangent(key, edit=True, outTangentType="step")
 
         

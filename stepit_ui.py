@@ -59,32 +59,15 @@ class StepItWindow(QWidget):
         end_frame_spin.setRange(1, 1000000)
         end_frame_spin.setValue(100)
         range_layout.addWidget(end_frame_spin)
- 
-        button = QPushButton(self)
-        button.setText("Backup Base Animation")
-        layout.addWidget(button)
-        button.clicked.connect(self.save_animation_click)
-        
-        button_reset = QPushButton(self)
-        button_reset.setText("Restore Base Animation")
-        layout.addWidget(button_reset)
-        button_reset.clicked.connect(self.reset_animation_click)
 
         button_apply = QPushButton(self)
         button_apply.setText("Apply Step")
         layout.addWidget(button_apply)
         button_apply.clicked.connect(self.on_click)
 
-
-
     def on_click(self):
         stepit_animate.apply_animation(step_spin.value(), start_frame_spin.value(), end_frame_spin.value())
 
-    def save_animation_click(self):
-        stepit_animate.keep_og_animation()
-
-    def reset_animation_click(self):
-        stepit_animate.restore_animation()
 
 def main():
     global widget
