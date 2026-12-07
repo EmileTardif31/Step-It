@@ -57,13 +57,13 @@ def apply_new_animation(step, start_frame, end_frame):
             value = cmds.getAttr(key, time=end_frame)
             g_stepped_animation[key].append((end_frame, value))
 
-    cmds.cutKey(obj_selected, clear=True)
+    cmds.cutKey(obj_selected,time=(start_frame, end_frame) , clear=True)
 
     for key in g_stepped_animation:
 
         for frame, value in g_stepped_animation[key]:
             cmds.setKeyframe(key, time=frame, value=value)
 
-        cmds.keyTangent(key, edit=True, outTangentType="step")
+        cmds.keyTangent(key, edit=True, time=(start_frame, end_frame), outTangentType="step")
 
         
