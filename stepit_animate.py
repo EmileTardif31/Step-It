@@ -2,18 +2,21 @@ import maya.cmds as cmds
 
 g_backup = False
 g_og_animation_keys = {}
+g_stepped_animation = {}
 
 def apply_animation(step, step_start, step_finish):
 
-    if g_backup != True :
-        keep_og_animation()
-        print("le backup se crée")
+    get_animation()
+
     modify_timeline(step, step_start, step_finish)
+
+    apply_new_animation(step, step_start, step_finish)
 
 def modify_timeline(step, step_start, step_end):
     cmds.currentTime(step_start)
 
-def keep_og_animation():
+def get_animation():
+
     selected_objects = cmds.ls(selection=True, objectsOnly=True) # array
 
     if not selected_objects:
@@ -31,7 +34,23 @@ def keep_og_animation():
         if key_times and len(key_times) >= 2 :
             g_og_animation_keys[key] = list(zip(key_times, key_values)) # on crée un dictionnaire avec les clés d'animations
 
-    g_backup = True # on note qu'on a fait un backup
 
-def restore_animation():
-    print("restore")
+
+def apply_new_animation(step, start_frame, end_frame):
+
+    for key in g_og_animation_keys:
+        g_stepped_animation[key] = []
+
+        frame = start_frame
+
+        while frame <= end_frame:
+            value = cmds.getAttr(key, time=frame)
+            g_stepped_animation[key].append((frame, value))
+            frame += step
+
+        if g_stepped_animation[key][-1][0] != end_frame:
+            value = cmds.getAttr(key, time=end_frame)
+            g_stepped_animation[key].append((end_frame, value))
+
+
+        

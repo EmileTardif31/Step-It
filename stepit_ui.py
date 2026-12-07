@@ -57,7 +57,7 @@ class StepItWindow(QWidget):
         global end_frame_spin
         end_frame_spin = QSpinBox(self)
         end_frame_spin.setRange(1, 1000000)
-        end_frame_spin.setValue(1)
+        end_frame_spin.setValue(100)
         range_layout.addWidget(end_frame_spin)
  
         button = QPushButton(self)
