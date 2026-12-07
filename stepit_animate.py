@@ -1,7 +1,7 @@
 import maya.cmds as cmds
 
 g_backup = False
-g_og_animation_keys = {}
+g_base_animation_keys = {}
 g_stepped_animation = {}
 selected_objects = cmds.ls(selection=True, objectsOnly=True) # array
 
@@ -37,13 +37,11 @@ def get_animation():
         key_values = cmds.keyframe(key, query=True, valueChange=True)
 
         if key_times and len(key_times) >= 2 :
-            g_og_animation_keys[key] = list(zip(key_times, key_values)) # on crée un dictionnaire avec les clés d'animations
-
-
+            g_base_animation_keys[key] = list(zip(key_times, key_values)) # on crée un dictionnaire avec les clés d'animations
 
 def apply_new_animation(step, start_frame, end_frame):
 
-    for key in g_og_animation_keys:
+    for key in g_base_animation_keys:
         g_stepped_animation[key] = []
 
         frame = start_frame
@@ -66,5 +64,3 @@ def apply_new_animation(step, start_frame, end_frame):
 
         cmds.keyTangent(key, edit=True, time=(start_frame, end_frame), outTangentType="step")
         cmds.keyTangent(key, edit=True, time=(end_frame, end_frame), outTangentType="auto")
-
-        
