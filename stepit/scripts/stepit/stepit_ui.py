@@ -5,7 +5,7 @@ project_path = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, project_path)
 
 import importlib
-import stepit_animate
+import stepit.scripts.stepit.stepit_animate as stepit_animate
 
 importlib.invalidate_caches() # refresh le check des modules pour mieux reload nos fichiers
 
