@@ -66,13 +66,12 @@ class StepItWindow(QWidget):
         button.clicked.connect(self.on_click)
 
     def on_click(self):
-        cmds.undoInfo(closeChunk=True) ## on le close au debut pour si jamais on refresh le script et que le close ne sest pas fait (garantit que le ctrl-z marche)
-        cmds.undoInfo(openChunk=True) ## debut du ctrl z
-        print("click")
+        cmds.undoInfo(openChunk=True, chunkName="StepAnimation")
+        try:
+            stepit_animate.apply_animation(step_spin.value(), start_frame_spin.value(), end_frame_spin.value())
 
-        stepit_animate.apply_animation()
-
-        cmds.undoInfo(closeChunk=True) ## fin du ctrl z
+        finally:
+            cmds.undoInfo(closeChunk=True)
 
 def main():
     global widget
