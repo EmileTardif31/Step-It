@@ -29,6 +29,11 @@ class StepItWindow(QWidget):
         self.setWindowTitle("Step It")
         self.setFixedWidth(250)
         self.create_ui()
+        self.connect_playback_time_changed()
+
+    def connect_playback_time_changed(self):
+        playback_changed_event = "playbackRangeChanged"
+        self.playback_job = cmds.scriptJob(event=[playback_changed_event, self.update_playback_range])
  
     def create_ui(self):
         layout = QVBoxLayout(self)
@@ -65,8 +70,28 @@ class StepItWindow(QWidget):
         layout.addWidget(button_apply)
         button_apply.clicked.connect(self.on_click)
 
+    def update_playback_range(self):
+
+        start = cmds.playbackOptions(query=True, minTime=True)
+        end = cmds.playbackOptions(query=True, maxTime=True)
+
+        start_frame_spin.setRange(int(start), int(end))
+        end_frame_spin.setRange(int(start), int(end))
+
+        if start >= start_frame_spin.value() :
+            start_frame_spin.setValue(int(start))
+
+        if end <= end_frame_spin.value() :    
+            end_frame_spin.setValue(int(end))
+
     def on_click(self):
         stepit_animate.apply_animation(step_spin.value(), start_frame_spin.value(), end_frame_spin.value())
+
+    def closeEvent(self, event):
+        if cmds.scriptJob(exists=self.playback_job):
+            cmds.scriptJob(kill=self.playback_job, force=True)
+        super().closeEvent(event)
+
 
 
 def main():

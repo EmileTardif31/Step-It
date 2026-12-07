@@ -7,21 +7,18 @@ def apply_animation(step, step_start, step_finish):
     if not selected_objects:
         cmds.warning("No selected object")
         return
-
-    global objs_selected
-    objs_selected = selected_objects
-
+    
     cmds.undoInfo(openChunk=True, chunkName="StepAnimation")
 
     try:
-        for obj in objs_selected:
-            modify_timeline(step, step_start, step_finish)
+        for obj in selected_objects:
+            modify_timeline(step_start)
             apply_new_animation(obj, step, step_start, step_finish)
 
     finally:
         cmds.undoInfo(closeChunk=True)
 
-def modify_timeline(step, step_start, step_end):
+def modify_timeline(step_start):
     cmds.currentTime(step_start)    
 
 def apply_new_animation(obj, step, start_frame, end_frame):
